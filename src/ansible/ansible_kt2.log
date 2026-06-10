@@ -1,0 +1,104 @@
+2026-05-27 14:20:13,684 p=4838 u=geoge n=ansible | Starting galaxy collection install process
+2026-05-27 14:20:14,005 p=4838 u=geoge n=ansible | Nothing to do. All requested collections are already installed. If you want to reinstall them, consider using `--force`.
+2026-05-27 14:20:26,095 p=4868 u=geoge n=ansible | PLAY [Docker и контейнеры для Java проекта kt2] *******************************************************************************************************************************************************************************************
+2026-05-27 14:20:26,110 p=4868 u=geoge n=ansible | TASK [Gathering Facts ] *******************************************************************************************************************************************************************************************************************
+2026-05-27 14:20:27,311 p=4868 u=geoge n=ansible | ok: [localhost]
+2026-05-27 14:20:27,323 p=4868 u=geoge n=ansible | TASK [Install aptitude name=aptitude, state=latest, update_cache=True] ********************************************************************************************************************************************************************
+2026-05-27 14:20:34,750 p=4868 u=geoge n=ansible | changed: [localhost]
+2026-05-27 14:20:34,753 p=4868 u=geoge n=ansible | TASK [Install required system packages pkg=['apt-transport-https', 'ca-certificates', 'curl', 'software-properties-common', 'python3-pip', 'virtualenv', 'python3-setuptools', 'gnupg', 'lsb-release'], state=latest, update_cache=True] ***
+2026-05-27 14:20:41,574 p=4868 u=geoge n=ansible | changed: [localhost]
+2026-05-27 14:20:41,579 p=4868 u=geoge n=ansible | TASK [Add Docker GPG apt Key url=https://download.docker.com/linux/ubuntu/gpg, state=present] *********************************************************************************************************************************************
+2026-05-27 14:20:43,541 p=4868 u=geoge n=ansible | changed: [localhost]
+2026-05-27 14:20:43,549 p=4868 u=geoge n=ansible | TASK [Add Docker Repository repo=deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable, state=present, update_cache=True] *******************************************************************
+2026-05-27 14:20:51,643 p=4868 u=geoge n=ansible | changed: [localhost]
+2026-05-27 14:20:51,647 p=4868 u=geoge n=ansible | TASK [Update apt and install docker-ce name=['docker-ce', 'docker-ce-cli', 'containerd.io', 'docker-buildx-plugin', 'docker-compose-plugin'], state=latest, update_cache=True] ************************************************************
+2026-05-27 14:21:39,763 p=4868 u=geoge n=ansible | changed: [localhost]
+2026-05-27 14:21:39,818 p=4868 u=geoge n=ansible | TASK [Start and enable Docker service name=docker, state=started, enabled=True] ***********************************************************************************************************************************************************
+2026-05-27 14:21:40,509 p=4868 u=geoge n=ansible | ok: [localhost]
+2026-05-27 14:21:40,534 p=4868 u=geoge n=ansible | TASK [Add user to docker group name={{ ansible_user }}, groups=docker, append=True] *******************************************************************************************************************************************************
+2026-05-27 14:21:41,503 p=4868 u=geoge n=ansible | changed: [localhost]
+2026-05-27 14:21:41,507 p=4868 u=geoge n=ansible | TASK [Pull default Docker image name={{ default_container_image }}, source=pull, force_source=True] ***************************************************************************************************************************************
+2026-05-27 14:22:09,597 p=4868 u=geoge n=ansible | changed: [localhost]
+2026-05-27 14:22:09,602 p=4868 u=geoge n=ansible | TASK [Pull Java image for kt2 project name={{ container_java_image }}, source=pull] *******************************************************************************************************************************************************
+2026-05-27 14:22:11,757 p=4868 u=geoge n=ansible | fatal: [localhost]: FAILED! => {
+    "changed": false
+}
+
+MSG:
+
+Error pulling image openjdk:17-jdk-slim - 404 Client Error for http+docker://localhost/v1.54/images/create?tag=17-jdk-slim&fromImage=openjdk: Not Found ("failed to resolve reference "docker.io/library/openjdk:17-jdk-slim": docker.io/library/openjdk:17-jdk-slim: not found")
+
+2026-05-27 14:22:11,758 p=4868 u=geoge n=ansible | 	to retry, use: --limit @/home/geoge/IdeaProjects/kt2/src/ansible/retry/playbook.retry
+
+2026-05-27 14:22:11,758 p=4868 u=geoge n=ansible | PLAY RECAP ********************************************************************************************************************************************************************************************************************************
+2026-05-27 14:22:11,758 p=4868 u=geoge n=ansible | localhost                  : ok=9    changed=7    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-05-27 14:28:23,782 p=9608 u=geoge n=ansible | PLAY [Docker и контейнеры для Java проекта kt2] *******************************************************************************************************************************************************************************************
+2026-05-27 14:28:23,790 p=9608 u=geoge n=ansible | TASK [Gathering Facts ] *******************************************************************************************************************************************************************************************************************
+2026-05-27 14:28:24,733 p=9608 u=geoge n=ansible | ok: [localhost]
+2026-05-27 14:28:24,764 p=9608 u=geoge n=ansible | TASK [Install aptitude name=aptitude, state=latest, update_cache=True] ********************************************************************************************************************************************************************
+2026-05-27 14:28:27,201 p=9608 u=geoge n=ansible | ok: [localhost]
+2026-05-27 14:28:27,204 p=9608 u=geoge n=ansible | TASK [Install required system packages pkg=['apt-transport-https', 'ca-certificates', 'curl', 'software-properties-common', 'python3-pip', 'virtualenv', 'python3-setuptools', 'gnupg', 'lsb-release'], state=latest, update_cache=True] ***
+2026-05-27 14:28:29,462 p=9608 u=geoge n=ansible | ok: [localhost]
+2026-05-27 14:28:29,466 p=9608 u=geoge n=ansible | TASK [Add Docker GPG apt Key url=https://download.docker.com/linux/ubuntu/gpg, state=present] *********************************************************************************************************************************************
+2026-05-27 14:28:30,353 p=9608 u=geoge n=ansible | ok: [localhost]
+2026-05-27 14:28:30,359 p=9608 u=geoge n=ansible | TASK [Add Docker Repository repo=deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable, state=present, update_cache=True] *******************************************************************
+2026-05-27 14:28:30,764 p=9608 u=geoge n=ansible | ok: [localhost]
+2026-05-27 14:28:30,770 p=9608 u=geoge n=ansible | TASK [Update apt and install docker-ce name=['docker-ce', 'docker-ce-cli', 'containerd.io', 'docker-buildx-plugin', 'docker-compose-plugin'], state=latest, update_cache=True] ************************************************************
+2026-05-27 14:28:33,390 p=9608 u=geoge n=ansible | ok: [localhost]
+2026-05-27 14:28:33,400 p=9608 u=geoge n=ansible | TASK [Start and enable Docker service name=docker, state=started, enabled=True] ***********************************************************************************************************************************************************
+2026-05-27 14:28:33,901 p=9608 u=geoge n=ansible | ok: [localhost]
+2026-05-27 14:28:33,911 p=9608 u=geoge n=ansible | TASK [Add user to docker group name={{ ansible_user }}, groups=docker, append=True] *******************************************************************************************************************************************************
+2026-05-27 14:28:34,294 p=9608 u=geoge n=ansible | ok: [localhost]
+2026-05-27 14:28:34,308 p=9608 u=geoge n=ansible | TASK [Pull default Docker image name={{ default_container_image }}, source=pull, force_source=True] ***************************************************************************************************************************************
+2026-05-27 14:28:37,357 p=9608 u=geoge n=ansible | ok: [localhost]
+2026-05-27 14:28:37,366 p=9608 u=geoge n=ansible | TASK [Pull Java image for kt2 project name={{ container_java_image }}, source=pull] *******************************************************************************************************************************************************
+2026-05-27 14:29:35,150 p=9608 u=geoge n=ansible | changed: [localhost]
+2026-05-27 14:29:35,157 p=9608 u=geoge n=ansible | TASK [Create default containers name={{ default_container_name }}{{ item }}, image={{ default_container_image }}, command={{ default_container_command }}, state=started, restart_policy=unless-stopped, detach=True] *********************
+2026-05-27 14:29:38,875 p=9608 u=geoge n=ansible | changed: [localhost] => (item=1)
+2026-05-27 14:29:42,046 p=9608 u=geoge n=ansible | changed: [localhost] => (item=2)
+2026-05-27 14:29:44,602 p=9608 u=geoge n=ansible | changed: [localhost] => (item=3)
+2026-05-27 14:29:48,250 p=9608 u=geoge n=ansible | changed: [localhost] => (item=4)
+2026-05-27 14:29:48,260 p=9608 u=geoge n=ansible | TASK [Create Java development container for kt2 name={{ project_name }}_java_dev, image={{ container_java_image }}, command=tail -f /dev/null, state=started, restart_policy=unless-stopped, volumes=['/home/{{ ansible_user }}/IdeaProjects/kt2:/app/{{ project_name }}'], working_dir=/app/{{ project_name }}, ports=['8080:8080', '5005:5005']] ***
+2026-05-27 14:29:50,942 p=9608 u=geoge n=ansible | changed: [localhost]
+2026-05-27 14:29:50,959 p=9608 u=geoge n=ansible | TASK [Display final summary msg=============================================
+УСТАНОВКА УСПЕШНО ЗАВЕРШЕНА ДЛЯ ПРОЕКТА KT2
+============================================
+
+СОЗДАНО КОНТЕЙНЕРОВ: {{ container_count }}
+
+ИМЕНА КОНТЕЙНЕРОВ:
+{% for i in range(1, container_count + 1) %}
+  - {{ default_container_name }}{{ i }}
+{% endfor %}
+
+JAVA КОНТЕЙНЕР: {{ project_name }}_java_dev
+ОБРАЗ JAVA: {{ container_java_image }}
+
+ПРОВЕРКА:
+  sudo docker ps -a
+  sudo docker exec -it {{ project_name }}_java_dev java -version] ***
+2026-05-27 14:29:51,004 p=9608 u=geoge n=ansible | ok: [localhost] => {}
+
+MSG:
+
+============================================
+УСТАНОВКА УСПЕШНО ЗАВЕРШЕНА ДЛЯ ПРОЕКТА KT2
+============================================
+
+СОЗДАНО КОНТЕЙНЕРОВ: 4
+
+ИМЕНА КОНТЕЙНЕРОВ:
+  - docker1
+  - docker2
+  - docker3
+  - docker4
+
+JAVA КОНТЕЙНЕР: kt2_java_dev
+ОБРАЗ JAVA: eclipse-temurin:17-jdk
+
+ПРОВЕРКА:
+  sudo docker ps -a
+  sudo docker exec -it kt2_java_dev java -version
+
+2026-05-27 14:29:51,030 p=9608 u=geoge n=ansible | PLAY RECAP ********************************************************************************************************************************************************************************************************************************
+2026-05-27 14:29:51,030 p=9608 u=geoge n=ansible | localhost                  : ok=13   changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

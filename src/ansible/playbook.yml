@@ -1,0 +1,123 @@
+---
+- name: Docker и контейнеры для Java проекта kt2
+  hosts: all
+  become: true
+  vars:
+    container_count: 4
+    default_container_name: docker
+    default_container_image: ubuntu
+    default_container_command: sleep 1d
+    project_name: kt2
+    container_java_image: "eclipse-temurin:17-jdk"
+
+  tasks:
+    - name: Install aptitude
+      apt:
+        name: aptitude
+        state: latest
+        update_cache: true
+
+    - name: Install required system packages
+      apt:
+        pkg:
+          - apt-transport-https
+          - ca-certificates
+          - curl
+          - software-properties-common
+          - python3-pip
+          - virtualenv
+          - python3-setuptools
+          - gnupg
+          - lsb-release
+        state: latest
+        update_cache: true
+
+    - name: Add Docker GPG apt Key
+      apt_key:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        state: present
+
+    - name: Add Docker Repository
+      apt_repository:
+        repo: "deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+        state: present
+        update_cache: true
+
+    - name: Update apt and install docker-ce
+      apt:
+        name:
+          - docker-ce
+          - docker-ce-cli
+          - containerd.io
+          - docker-buildx-plugin
+          - docker-compose-plugin
+        state: latest
+        update_cache: true
+
+    - name: Start and enable Docker service
+      systemd:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Add user to docker group
+      user:
+        name: "{{ ansible_user }}"
+        groups: docker
+        append: true
+
+    - name: Pull default Docker image
+      community.docker.docker_image:
+        name: "{{ default_container_image }}"
+        source: pull
+        force_source: true
+
+    - name: Pull Java image for kt2 project
+      community.docker.docker_image:
+        name: "{{ container_java_image }}"
+        source: pull
+
+    - name: Create default containers
+      community.docker.docker_container:
+        name: "{{ default_container_name }}{{ item }}"
+        image: "{{ default_container_image }}"
+        command: "{{ default_container_command }}"
+        state: started
+        restart_policy: unless-stopped
+        detach: true
+      loop: "{{ range(1, container_count + 1) | list }}"
+
+    - name: Create Java development container for kt2
+      community.docker.docker_container:
+        name: "{{ project_name }}_java_dev"
+        image: "{{ container_java_image }}"
+        command: "tail -f /dev/null"
+        state: started
+        restart_policy: unless-stopped
+        volumes:
+          - "/home/{{ ansible_user }}/IdeaProjects/kt2:/app/{{ project_name }}"
+        working_dir: "/app/{{ project_name }}"
+        ports:
+          - "8080:8080"
+          - "5005:5005"
+
+    - name: Display final summary
+      debug:
+        msg: |
+          ============================================
+          УСТАНОВКА УСПЕШНО ЗАВЕРШЕНА ДЛЯ ПРОЕКТА KT2
+          ============================================
+          
+          СОЗДАНО КОНТЕЙНЕРОВ: {{ container_count }}
+          
+          ИМЕНА КОНТЕЙНЕРОВ:
+          {% for i in range(1, container_count + 1) %}
+            - {{ default_container_name }}{{ i }}
+          {% endfor %}
+          
+          JAVA КОНТЕЙНЕР: {{ project_name }}_java_dev
+          ОБРАЗ JAVA: {{ container_java_image }}
+          
+          ПРОВЕРКА:
+            sudo docker ps -a
+            sudo docker exec -it {{ project_name }}_java_dev java -version
